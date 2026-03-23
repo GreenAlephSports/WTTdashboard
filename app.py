@@ -4,6 +4,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import matplotlib.font_manager as fm
 from collections import defaultdict
+from oura_dashboard import show_oura_dashboard
 
 # Retrieve secrets from Streamlit
 db_host = st.secrets["DB_HOST"]
@@ -41,7 +42,7 @@ else:
 
 # Sidebar for navigation
 st.sidebar.title("Navigation")
-page = st.sidebar.radio("Go to", ["Main Page", "Principal Volume", "Betting Frequency", "NBA Charts", "NCAAB Charts", "NHL Charts", "NFL Charts", "NFL Playoffs EV", "Tennis Charts", "MLB Charts", "MLB Principal Tables", "NBA Participant Positions", "NFL Participant Positions"])
+page = st.sidebar.radio("Go to", ["Main Page", "Principal Volume", "Betting Frequency", "NBA Charts", "NCAAB Charts", "NHL Charts", "NFL Charts", "NFL Playoffs EV", "Tennis Charts", "MLB Charts", "MLB Principal Tables", "NBA Participant Positions", "NFL Participant Positions", "Oura Ring"])
 
 
 # Check if the user is on the "Main Page" page
@@ -2960,11 +2961,9 @@ elif page == "NFL Participant Positions":
             else:
                 st.warning('No data found for the selected filters.')
 
+elif page == "Oura Ring":
+    show_oura_dashboard()
 
-
-
-    
-    
 
 
 
